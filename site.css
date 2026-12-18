@@ -42,9 +42,9 @@ h1 em { font-style: normal; color: var(--brand); }
 .trust li::before { content: "✓"; color: var(--brand); font-weight: 800; margin-right: 6px; }
 .hero-art { position: relative; height: 560px; }
 .tablet { margin: 0; padding: 11px; border-radius: 28px; background: #0b0b0b; box-shadow: 0 40px 70px -30px rgba(0,0,0,.45); }
-.tablet img { width: 100%; height: auto; border-radius: 18px; }
+.tablet img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 18px; }
 .phone { margin: 0; padding: 9px; border-radius: 44px; background: #0b0b0b; box-shadow: 0 40px 70px -25px rgba(0,0,0,.5); }
-.phone img { width: 100%; height: auto; aspect-ratio: 1206 / 2622; object-fit: cover; border-radius: 36px; }
+.phone img { width: 100%; height: auto; aspect-ratio: 1206 / 2622; object-fit: cover; display: block; border-radius: 36px; }
 .hero-art .tablet { position: absolute; right: 0; top: 20px; width: 92%; }
 .hero-art .phone { position: absolute; left: 0; top: 120px; width: 210px; z-index: 2; }
 
@@ -124,7 +124,7 @@ footer a { text-decoration: none; }
 @media (max-width: 900px) {
   .nav nav { display: none; }
   .hero, .split { grid-template-columns: 1fr; }
-  .hero-art { height: 420px; }
+  .hero-art { height: 420px; width: 100%; max-width: 520px; margin: 0 auto; }
   .hero-art .phone { width: 150px; top: 90px; }
   .strip, .features { grid-template-columns: 1fr 1fr; }
   .gallery { grid-template-columns: 1fr 1fr; }
@@ -166,3 +166,145 @@ footer a { text-decoration: none; }
 .to-top { position: fixed; right: 22px; bottom: 22px; z-index: 50; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; box-shadow: 0 8px 22px -6px rgba(0,0,0,.35); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s, transform .2s; }
 .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
 .to-top:hover { background: var(--deep); }
+
+/* Zuincast Pro: al estilo de las apps grandes (icono grande, título y texto, sin cajas) */
+.pro-show { text-align: center; }
+.pro-show .sub { margin-left: auto; margin-right: auto; }
+.pro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 46px 40px; margin-top: 46px; text-align: left; }
+.pro-card .pic { width: 72px; height: 72px; border-radius: 20px; display: grid; place-items: center; color: #fff; margin-bottom: 20px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--brand) 80%, #fff), color-mix(in srgb, var(--brand) 70%, #000));
+  box-shadow: 0 12px 26px -14px color-mix(in srgb, var(--brand) 80%, transparent); }
+.pro-card .pic svg { width: 34px; height: 34px; stroke-width: 1.7; }
+.pro-card h3 { margin: 0 0 8px; font-size: 1.22rem; letter-spacing: -.01em; }
+.pro-card h3 .pro-tag { display: none; }
+.pro-card p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.55; }
+.ico-list { list-style: none; padding: 0; }
+.ico-list li { display: flex; gap: 10px; align-items: flex-start; }
+.ico-list li::before { display: none !important; }
+.ico-list li svg { flex: none; margin-top: 2px; color: var(--brand); }
+.ico-list li.all { font-weight: 700; }
+@media (max-width: 980px) { .pro-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .pro-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+/* iPhone realista: esquinas y marco proporcionales al tamaño, canto metálico y Dynamic Island */
+.phone, .gallery .phone, .devices .phone, .hero-art .phone {
+  position: relative; padding: 3.6%; border-radius: 17% / 7.9%;
+  background: #0d0d0f;
+  box-shadow: 0 0 0 1.5px #3a3a3e, 0 0 0 3px #1b1b1d, 0 40px 70px -25px rgba(0,0,0,.5);
+}
+.hero-art .phone, .devices .phone { position: absolute; }
+.devices .phone { position: relative; }
+.phone img, .gallery .phone img, .devices .phone img { border-radius: 13.6% / 6.3%; }
+.phone::before { content: ""; position: absolute; top: 5.2%; left: 50%; transform: translateX(-50%);
+  width: 31%; height: 3.9%; border-radius: 999px; background: #000; z-index: 3; }
+
+/* Marco proporcional al propio iPhone (antes el % dependía del ancho de la sección y salía un marco enorme en móvil) */
+.phone, .gallery .phone, .devices .phone, .hero-art .phone { container-type: inline-size; padding: 0; background: transparent; border-radius: 16% / 7.4%; }
+.phone img, .gallery .phone img, .devices .phone img { box-sizing: border-box; border: 3.4cqw solid #0d0d0f; background: #0d0d0f; border-radius: 16% / 7.4%; }
+.phone::before { top: 5.6cqw; width: 28%; height: 8.2cqw; }
+.tablet, .devices .tablet, .hero-art .tablet { container-type: inline-size; padding: 0; background: transparent; border-radius: 4.6cqw; }
+.tablet img, .devices .tablet img { box-sizing: border-box; border: 2.4cqw solid #0d0d0f; background: #0d0d0f; border-radius: 4.6cqw; }
+/* Botón de App Store siempre centrado */
+.store { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
+
+/* Pie de página */
+footer { max-width: none; margin: 40px 0 0; padding: 44px 20px 56px; border-top: 1px solid rgba(0,0,0,.07);
+  background: linear-gradient(#fafbfa, #f3f5f4); display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; font-size: .86rem; }
+footer::before { content: "Zuincast"; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: -.01em; color: var(--ink, #111);
+  padding-left: 38px; min-height: 28px; background: url(/favicon.svg) left center / 28px 28px no-repeat; }
+footer nav { order: -0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 4px; }
+footer nav a { padding: 7px 12px; border-radius: 999px; color: var(--ink, #222); font-weight: 600; transition: background .15s, color .15s; }
+footer nav a:hover { background: rgba(0,0,0,.05); color: var(--brand); }
+footer > span { order: 2; color: var(--muted); font-size: .8rem; padding-top: 16px; border-top: 1px solid rgba(0,0,0,.07); width: min(520px, 100%); }
+@media (max-width: 560px) { footer { padding-bottom: 96px; } footer nav a { padding: 8px 11px; } }
+
+/* Marcos reales: canto de titanio, botones laterales, bisel fino */
+.phone, .gallery .phone, .devices .phone, .hero-art .phone {
+  box-shadow: 0 0 0 1px #9a9aa0, 0 0 0 2.5px #3c3c41, 0 0 0 3.5px #1a1a1c, 0 40px 70px -25px rgba(0,0,0,.45); }
+.phone img, .gallery .phone img, .devices .phone img { border-width: 2.7cqw; }
+.phone::before { top: 4.9cqw; width: 30%; height: 8.6cqw; }
+.phone::after { content: ""; position: absolute; left: -4px; top: 21%; width: 2.5px; height: 4.5%; border-radius: 2px 0 0 2px; background: #4a4a50;
+  box-shadow: 0 12cqw 0 0 #4a4a50, 0 12cqw 0 0 #4a4a50, 0 22cqw 0 0 #4a4a50, calc(100cqw + 5.5px) 9cqw 0 0 #4a4a50; }
+.tablet, .devices .tablet, .hero-art .tablet { position: relative;
+  box-shadow: 0 0 0 1px #a4a4aa, 0 0 0 2.5px #3c3c41, 0 0 0 3.5px #1a1a1c, 0 40px 70px -30px rgba(0,0,0,.4); }
+.hero-art .tablet { position: absolute; }
+.tablet::before { content: ""; position: absolute; top: 1.2cqw; left: 50%; transform: translateX(-50%); width: 1cqw; height: 1cqw; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3a4660, #0b0d12 70%); z-index: 3; }
+
+/* Funciones Pro como tarjetas */
+.pro-grid { gap: 16px; }
+.pro-card { position: relative; text-align: center; padding: 30px 22px 26px; border-radius: 22px; background: #fff;
+  border: 1px solid rgba(0,0,0,.06); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 14px 34px -18px rgba(0,0,0,.18);
+  transition: transform .2s, box-shadow .2s; overflow: hidden; }
+.pro-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 92px;
+  background: radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--brand) 13%, transparent), transparent 70%); pointer-events: none; }
+.pro-card:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 22px 40px -18px rgba(0,0,0,.24); }
+.pro-card .pic { position: relative; margin: 0 auto 16px; }
+.pro-card h3 { justify-content: center; margin: 0 0 8px; }
+.pro-card p { margin: 0 auto; max-width: 30ch; color: var(--muted); }
+@media (max-width: 560px) { .pro-grid { gap: 14px; } .pro-card { padding: 26px 20px 22px; } }
+
+/* Funciones: iconos en lugar de números, tarjetas pro */
+.features { gap: 16px; }
+.feature { position: relative; background: #fff; border: 1px solid rgba(0,0,0,.06); border-radius: 22px; padding: 26px 24px 24px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 14px 34px -20px rgba(0,0,0,.18); transition: transform .2s, box-shadow .2s; }
+.feature:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 22px 40px -18px rgba(0,0,0,.24); }
+.feature .ic { width: 52px; height: 52px; border-radius: 15px; font-size: 0; color: transparent; margin-bottom: 18px; position: relative; background: linear-gradient(145deg, var(--brand), var(--deep)); box-shadow: 0 10px 20px -10px var(--brand); }
+.feature .ic::after { content: ""; position: absolute; inset: 13px; background: #fff; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+.feature h3 { font-size: 1.1rem; letter-spacing: -.01em; padding-right: 44px; }
+.feature h3 .pro-tag { position: absolute; top: 22px; right: 22px; }
+.feature p { line-height: 1.55; }
+.feature:nth-child(1) .ic { --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h13M3%2012h13M3%2018h9%22/%3E%3Cpath%20d%3D%22M19%2015v6l3-3z%22%20fill%3D%22black%22/%3E%3C/svg%3E"); }
+.feature:nth-child(2) .ic { --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2021v-7M4%2010V3M12%2021v-9M12%208V3M20%2021v-5M20%2012V3M1%2014h6M9%208h6M17%2016h6%22/%3E%3C/svg%3E"); }
+.feature:nth-child(3) .ic { --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2017h14l-1.5-6.5A2%202%200%200%200%2015.6%209H8.4a2%202%200%200%200-1.9%201.5z%22/%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%2217.5%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%2216.5%22%20cy%3D%2217.5%22%20r%3D%221.5%22/%3E%3C/svg%3E"); }
+.feature:nth-child(4) .ic { --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2014l4-4%22/%3E%3Cpath%20d%3D%22M3.3%2019a10%2010%200%201%201%2017.4%200%22/%3E%3C/svg%3E"); }
+.feature:nth-child(5) .ic { --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202l10%205-10%205L2%207z%22/%3E%3Cpath%20d%3D%22M2%2012l10%205%2010-5M2%2017l10%205%2010-5%22/%3E%3C/svg%3E"); }
+.feature:nth-child(6) .ic { --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010v4M7%207v10M11%204v16M15%208v8M19%206v12%22/%3E%3C/svg%3E"); }
+.feature:nth-child(7) .ic { --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203v12M7%2010l5%205%205-5M5%2021h14%22/%3E%3C/svg%3E"); }
+.feature:nth-child(8) .ic { --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2211%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M21%2021l-4.3-4.3%22/%3E%3C/svg%3E"); }
+.feature:nth-child(9) .ic { --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2213.5%22%20cy%3D%226.5%22%20r%3D%221%22/%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%2210.5%22%20r%3D%221%22/%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%227.5%22%20r%3D%221%22/%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%2212.5%22%20r%3D%221%22/%3E%3Cpath%20d%3D%22M12%202a10%2010%200%200%200%200%2020c1%200%201.7-.8%201.7-1.7%200-.9-.8-1.3-.8-2.2%200-.9.8-1.7%201.7-1.7H16a6%206%200%200%200%206-6c0-4.4-4.5-8.4-10-8.4z%22/%3E%3C/svg%3E"); }
+
+/* Sin tarjetas sueltas en la última fila */
+@media (min-width: 981px) {
+  .pro-grid { grid-template-columns: repeat(6, 1fr); }
+  .pro-card { grid-column: span 2; }
+  .pro-card:last-child:nth-child(3n+1) { grid-column: 3 / 5; }
+  .pro-card:nth-last-child(2):nth-child(3n+1) { grid-column: 2 / 4; }
+  .pro-card:last-child:nth-child(3n+2) { grid-column: 4 / 6; }
+}
+@media (min-width: 561px) and (max-width: 980px) {
+  .feature:last-child:nth-child(odd), .pro-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 981px) {
+  .pro-grid { grid-template-columns: repeat(12, 1fr); }
+  .pro-card, .pro-card:last-child:nth-child(3n+1), .pro-card:nth-last-child(2):nth-child(3n+1), .pro-card:last-child:nth-child(3n+2) { grid-column: span 4; }
+  .pro-card:nth-child(-n+4) { grid-column: span 3; }
+}
+
+/* Funciones con el mismo diseño que las tarjetas Pro */
+.feature { text-align: center; padding: 30px 22px 26px; overflow: hidden; }
+.feature::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 92px; pointer-events: none;
+  background: radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--brand) 13%, transparent), transparent 70%); }
+.feature .ic { width: 72px; height: 72px; border-radius: 20px; margin: 0 auto 16px; box-shadow: 0 12px 24px -12px var(--brand); }
+.feature .ic::after { inset: 19px; }
+.feature h3 { padding-right: 0; font-size: 1.22rem; margin: 0 0 8px; }
+.feature p { max-width: 30ch; margin: 0 auto; font-size: 1rem; }
+
+/* Franja inicial: tarjetas con icono y texto centrado */
+.strip { gap: 16px; background: none; border: 0; border-radius: 0; overflow: visible; }
+.strip div { position: relative; align-items: center; text-align: center; gap: 6px; padding: 28px 20px 24px; border-radius: 22px; background: #fff;
+  border: 1px solid rgba(0,0,0,.06); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 14px 34px -20px rgba(0,0,0,.18); overflow: hidden; }
+.strip div::before { content: ""; width: 56px; height: 56px; border-radius: 16px; margin-bottom: 10px; flex: none;
+  background: #fff linear-gradient(145deg, color-mix(in srgb, var(--brand) 80%, #fff), color-mix(in srgb, var(--brand) 70%, #000));
+  box-shadow: 0 12px 24px -12px var(--brand);
+  -webkit-mask: var(--i) center / 26px no-repeat, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: var(--i) center / 26px no-repeat exclude, linear-gradient(#000 0 0); }
+.strip div::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 80px; pointer-events: none;
+  background: radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--brand) 12%, transparent), transparent 70%); }
+.strip b { font-size: 1.05rem; }
+.strip span { max-width: 26ch; }
+.strip div:nth-child(1) { --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h13M3%2012h13M3%2018h9%22/%3E%3Cpath%20d%3D%22M19%2015v6l3-3z%22%20fill%3D%22black%22/%3E%3C/svg%3E"); }
+.strip div:nth-child(2) { --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2021v-7M4%2010V3M12%2021v-9M12%208V3M20%2021v-5M20%2012V3M1%2014h6M9%208h6M17%2016h6%22/%3E%3C/svg%3E"); }
+.strip div:nth-child(3) { --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2017h14l-1.5-6.5A2%202%200%200%200%2015.6%209H8.4a2%202%200%200%200-1.9%201.5z%22/%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%2217.5%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%2216.5%22%20cy%3D%2217.5%22%20r%3D%221.5%22/%3E%3C/svg%3E"); }
+.strip div:nth-child(4) { --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%2211%22%20width%3D%2214%22%20height%3D%2210%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M8%2011V7a4%204%200%200%201%208%200v4%22/%3E%3C/svg%3E"); }
+/* Esquinas del iPad: el canto y la pantalla con el mismo redondeo */
+.tablet, .devices .tablet, .hero-art .tablet { border-radius: 4.6% / 6.13%; }
+.tablet img, .devices .tablet img { border-radius: 4.6% / 6.13%; }
